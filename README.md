@@ -21,6 +21,7 @@
   <a href="#qué-incluye">Qué incluye</a> ·
   <a href="#instalación">Instalación</a> ·
   <a href="MIGRAR-DESDE-OSTICKET.md">Migrar desde osTicket</a> ·
+  <a href="CONFIGURAR-CORREO.md">Configurar el correo</a> ·
   <a href="SOPORTE.md">Soporte profesional</a> ·
   <a href="NOTICE.md">Cambios respecto a osTicket</a>
 </p>
@@ -138,6 +139,8 @@ Instalación
 3. Abre `http://tu-servidor/mihelpdesk/` y sigue el instalador.
 4. Al terminar, borra la carpeta `setup/` y quita el permiso de escritura
    a `include/ost-config.php`.
+5. Para que los clientes abran solicitudes por correo, sigue
+   [CONFIGURAR-CORREO.md](CONFIGURAR-CORREO.md).
 
 Para comprobar que la descarga está completa, compara la huella del
 archivo `.sha256` con `sha256sum mihelpdesk-X.Y.Z.zip`.

@@ -1,4 +1,5 @@
 <?php
+// Modificado el 2026-11-30 por varreaga (proyecto MiHelpdesk, fork de osTicket): «Máximo de solicitudes abiertas» vacío se muestra como 0 para poder guardar. Ver NOTICE.md.
 if(!defined('OSTADMININC') || !$thisstaff || !$thisstaff->isAdmin() || !$config) die('Access Denied');
 if(!($maxfileuploads=ini_get('max_file_uploads')))
     $maxfileuploads=DEFAULT_MAX_FILE_UPLOADS;
@@ -190,7 +191,8 @@ if(!($maxfileuploads=ini_get('max_file_uploads')))
         <tr>
             <td><?php echo __('Maximum <b>Open</b> Tickets');?>:</td>
             <td>
-                <input type="text" name="max_open_tickets" size=4 value="<?php echo $config['max_open_tickets']; ?>">
+                <?php // MiHelpdesk: el instalador lo guarda vacío; vacío = 0 (sin límite) ?>
+                <input type="text" name="max_open_tickets" size=4 value="<?php echo (int) $config['max_open_tickets']; ?>">
                 <?php echo __('per end user'); ?>
                 <span class="error"><?php echo $errors['max_open_tickets']; ?></span>
                 <i class="help-tip icon-question-sign" href="#maximum_open_tickets"></i>
