@@ -639,6 +639,11 @@ html[data-mh-mode="dark"] .mh-logo-light:has(+ .mh-logo-dark) { display: none; }
   outline: 2px solid var(--mh-link);
   outline-offset: 2px;
 }
+/* El área de escritura del editor ya muestra el foco en su marco
+   (.mh-editor.is-focused: borde y halo del color de marca). Sin esto se
+   veía un segundo recuadro oscuro por dentro, porque el navegador trata un
+   área editable siempre como foco de teclado, aunque se entre con clic. */
+.mh-theme .mh-editor-content:focus-visible { outline: none; }
 /* scp.css quita el contorno del logo con un selector de id */
 .mh-theme #logo:focus-visible { outline: 2px solid var(--mh-link); outline-offset: 2px; }
 /* Enlace «Saltar al contenido» (lo agrega a11y.js): visible solo con el foco */

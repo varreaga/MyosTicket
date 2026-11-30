@@ -30,6 +30,12 @@ Base
 Historial de cambios
 --------------------
 
+### 2026-11-30 — Editor sin recuadro doble al escribir (varreaga)
+
+* `assets/mihelpdesk/css/widgets.css`: el área de escritura del editor ya
+  no muestra el contorno de foco de teclado. El marco del editor ya indica
+  el foco; el contorno interior se veía como un segundo recuadro oscuro.
+
 ### 2026-11-30 — Correo de entrada: guía y correcciones (varreaga)
 
 * `CONFIGURAR-CORREO.md` (nuevo): cómo configurar entrada (IMAP), salida
