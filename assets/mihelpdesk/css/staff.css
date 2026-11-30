@@ -784,6 +784,12 @@ body.mh-staff, html:has(body.mh-staff) {
 }
 .mh-staff ul.tabs:not(.vertical) li a:hover { color: var(--mh-text); }
 .mh-staff ul.tabs:not(.vertical) li.active { border-bottom-color: var(--mh-brand) !important; }
+/* Pestaña con errores de validación (staff.js · tabErrors) */
+.mh-staff ul.tabs li.mh-tab-error a { color: var(--mh-danger-text) !important; }
+.mh-staff ul.tabs li.mh-tab-error a::after {
+  content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 6px;
+  border-radius: 50%; background: var(--mh-danger); vertical-align: middle;
+}
 .mh-staff ul.tabs:not(.vertical) li.active a { color: var(--mh-text); font-weight: 600; }
 .mh-staff ul.tabs li.error { border-top: 0 !important; }
 .mh-staff ul.tabs li.error a { color: var(--mh-danger-text); }

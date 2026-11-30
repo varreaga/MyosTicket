@@ -33,8 +33,10 @@ return array(
         => '<b>{somebody}</b> realizó la asignación de solicitud {timestamp}',
     '<b>{somebody}</b> unlinked this ticket from %s{data.id}%s<b>{data.ticket}</b>%s {timestamp}'
         => '<b>{somebody}</b> esta solicitud desvinculada de %s{data.id}%s<b>{data.ticket}</b>%s {timestamp}',
+    '<strong>Disable</strong> for %s'
+        => '<strong>Desactivar</strong> para %s',
     '<strong>Disable</strong> new ticket auto-response'
-        => '<strong>Desactivar</strong> nueva solicitud de respuesta automática',
+        => '<strong>Desactivar</strong> la respuesta automática de nuevas solicitudes',
     'A one-time notice sent, if enabled, when user has reached the maximum allowed open tickets.'
         => 'Se envía un aviso, si está habilitado, cuando el usuario ha alcanzado la máxima apertura de solicitudes permitida.',
     'Ability to add/remove emails from banlist via ticket interface'
@@ -121,6 +123,8 @@ return array(
         => 'Asignar las solicitudes de esta organización al <em>Administrador de cuentas</em>',
     'Automatic'
         => 'Automático',
+    'Autoresponder Settings'
+        => 'Respuesta automática',
     'Autoresponse sent to user, if enabled, on new ticket.'
         => 'Autorespuesta enviada al usuario, si esta activa, en una solicitud nueva.',
     'Basic Ticket Information'
@@ -189,10 +193,14 @@ return array(
         => 'Acceder a una solicitud como invitado',
     'If this is your first time contacting us or you\'ve lost the ticket number, please %s open a new ticket %s'
         => 'Si es la primera vez que se pone en contacto con nosotros o perdio el número de solicitud, por favor %s abra una nueva solicitud %s ',
+    'Incoming Emails'
+        => 'Correos entrantes',
     'Initial response for the ticket'
         => 'Respuesta inicial para la solicitud',
     'Invalid email or ticket number'
         => 'Correo o número de solicitud no válido',
+    'Last Respondent'
+        => 'Último en responder',
     'Limit ticket access to ONLY assigned tickets'
         => 'Acceso limitado solo a las solicitudes asignadas',
     'Link Tickets'
@@ -296,6 +304,12 @@ return array(
     'Size and maximum uploads setting mainly apply to web tickets.'
         => 'Ajustes de tamaño y máximas subidas aplicados principalmente a las solicitudes de la página.',
     // Títulos de edición mal traducidos en el paquete ("Equipo de actualización")
+    'this department'
+        => 'este departamento',
+    'this email'
+        => 'este correo',
+    'this help topic'
+        => 'este tema de ayuda',
     'Update Department'
         => 'Actualizar departamento',
     'Update Team'
