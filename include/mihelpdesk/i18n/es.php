@@ -688,4 +688,6 @@ return array(
     'See releases' => 'Ver versiones',
     'Based on osTicket' => 'Basado en osTicket',
     'osTicket %1$s is available; it will be included in a future version of %2$s' => 'osTicket %1$s ya está disponible; se incluirá en una próxima versión de %2$s',
+    // Pestaña con errores (staff.js · tabErrors)
+    'has errors' => 'tiene errores',
 );

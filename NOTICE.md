@@ -30,6 +30,41 @@ Base
 Historial de cambios
 --------------------
 
+### 2026-11-30 — Pestañas marcadas sin error (varreaga)
+
+* `assets/mihelpdesk/js/staff.js`: las pestañas solo se marcan con error
+  después de un intento de guardar que falló, y no cuentan los asteriscos
+  de campo obligatorio (osTicket les pone la misma clase `.error`). En la
+  vista de una solicitud salía un punto rojo en «Hilo de la solicitud» y
+  «Publicar nota interna» sin haber ningún error.
+
+### 2026-11-30 — Editor sin recuadro doble al escribir (varreaga)
+
+* `assets/mihelpdesk/css/widgets.css`: el área de escritura del editor ya
+  no muestra el contorno de foco de teclado. El marco del editor ya indica
+  el foco; el contorno interior se veía como un segundo recuadro oscuro.
+
+### 2026-11-30 — Correo de entrada: guía y correcciones (varreaga)
+
+* `CONFIGURAR-CORREO.md` (nuevo): cómo configurar entrada (IMAP), salida
+  (SMTP), departamento, respuestas automáticas y revisión automática
+  (auto-cron o tarea programada en Debian y Windows), con Gmail; pruebas,
+  problemas frecuentes y cómo desactivarlo. Enlazado desde el README.
+* `include/staff/settings-tickets.inc.php`: «Máximo de solicitudes
+  abiertas por usuario» se muestra como 0 si está vacío. El instalador de
+  osTicket lo guarda vacío y, sin tocarlo, la configuración de solicitudes
+  no se podía guardar («Introduzca un valor numérico válido»).
+* `assets/mihelpdesk/js/staff.js`, `assets/mihelpdesk/css/staff.css`: en
+  los formularios con pestañas, las pestañas con errores se marcan en rojo
+  y se abre la primera, con el foco en el campo. Antes solo salía el aviso
+  general aunque el error estuviera en otra pestaña.
+* `include/mihelpdesk/i18n/es_MX.paquete.php`: «Desactivar para este
+  correo / departamento» (decía «Deshabilitado por Este correo
+  electrónico»), «Desactivar la respuesta automática de nuevas
+  solicitudes», «Último en responder» (decía «Último demandado»),
+  «Correos entrantes» y «Respuesta automática».
+* `include/mihelpdesk/i18n/es.php`: «tiene errores».
+
 ### 2026-11-29 — Bibliotecas actualizadas por seguridad (varreaga)
 
 * `include/mpdf/vendor/setasign/fpdi`: 2.6.4 → 2.6.10 (corrige

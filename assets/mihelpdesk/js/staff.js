@@ -205,4 +205,51 @@
   wrapTables();
   if (window.jQuery)
     jQuery(document).on('pjax:end ajaxComplete', function () { wrapTables(); });
+
+  // Formularios con pestañas (Configuración › Solicitudes, Correos…): si al
+  // guardar hay un error en una pestaña que no está a la vista, osTicket
+  // solo muestra el aviso general. Se marcan las pestañas con errores y se
+  // abre la primera, con el foco en el campo.
+  function tabErrors() {
+    // Solo después de un intento de guardar que falló (aviso general de
+    // error). Sin él no se marca nada: osTicket usa la misma clase .error
+    // para los asteriscos de campo obligatorio.
+    var general = document.querySelector('#msg_error');
+    if (!general) return;
+    document.querySelectorAll('#content ul.tabs:not(.mh-tabs-checked)').forEach(function (ul) {
+      ul.classList.add('mh-tabs-checked');
+      var scope = document.getElementById(ul.id + '_container') || ul.parentElement;
+      var first = null;
+      ul.querySelectorAll(':scope > li > a[href^="#"]').forEach(function (a) {
+        var id = a.getAttribute('href').slice(1);
+        var pane = id && scope.querySelector('#' + CSS.escape(id));
+        if (!pane) return;
+        var err = Array.prototype.find.call(
+          pane.querySelectorAll('.error, font.error'),
+          function (e) {
+            var t = e.textContent.replace(/\u00a0/g, ' ').trim();
+            return e.id !== 'msg_error' && t && t !== '*';
+          });
+        if (!err) return;
+        var li = a.parentElement;
+        li.classList.add('mh-tab-error');
+        if (!a.querySelector('.mh-sr'))
+          a.insertAdjacentHTML('beforeend', '<span class="mh-sr"> (' +
+            (typeof window.__ === 'function' ? window.__('has errors') : 'has errors') + ')</span>');
+        if (!first) first = { a: a, li: li, err: err };
+      });
+      // Abrir la primera pestaña con error si la que está a la vista no tiene
+      if (first && !ul.querySelector('li.active.mh-tab-error')) {
+        if (window.jQuery) jQuery(first.a).trigger('click');
+        var row = first.err.closest('tr, td, div');
+        var field = row && row.querySelector('input:not([type=hidden]), select, textarea');
+        (field || first.a).focus({ preventScroll: true });
+        (row || first.err).scrollIntoView({ block: 'center' });
+      }
+    });
+  }
+  if (window.jQuery) {
+    jQuery(tabErrors);
+    jQuery(document).on('pjax:end', tabErrors);
+  }
 })();

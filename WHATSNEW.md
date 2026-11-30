@@ -12,6 +12,65 @@ Los cambios con fecha y archivos modificados están en
 [NOTICE.md](NOTICE.md). Cómo se publican las versiones:
 [tools/release/LEEME.md](tools/release/LEEME.md).
 
+MiHelpdesk 1.0.0
+----------------
+Primera versión oficial de MiHelpdesk, basada en **osTicket v1.18.4**.
+Incluye todo lo de las versiones de prueba 1.0.0-rc1 y 1.0.0-rc2.
+
+**Interfaz**
+* Interfaz nueva para agentes y clientes, con modo claro, oscuro y
+  automático, adaptada a celular y tableta.
+* Logo y color de marca de cada empresa en el portal, el panel, los correos
+  y los PDF, configurables desde el panel sin programar.
+* Panel de control con solicitudes abiertas, vencidas y tiempos de
+  atención.
+* Avisos, ventanas de espera y calendario con el estilo del tema.
+* En los formularios con pestañas, la pestaña con un error se marca y se
+  abre al guardar.
+
+**Editor de respuestas**
+* Editor nuevo (Tiptap, licencia MIT) en lugar de Redactor.
+* Menciones con «@» en notas internas, con aviso por correo al agente
+  mencionado.
+* Respuestas predefinidas con «/» y enlaces predefinidos (enlace a la
+  solicitud, páginas de acceso).
+
+**Correo**
+* Solicitudes por correo: entrada por IMAP, salida por SMTP, respuesta
+  automática y respuestas del cliente en la misma solicitud, probado con
+  Gmail. Guía paso a paso en
+  [CONFIGURAR-CORREO.md](CONFIGURAR-CORREO.md).
+* Correos, páginas del portal y datos de ejemplo redactados en español.
+
+**Documentos**
+* PDF de solicitudes y tareas rediseñados, con resumen, tiempos y código
+  QR.
+
+**Instalación y mantenimiento**
+* Instalador y actualizador renovados.
+* Migración directa desde osTicket 1.17 y 1.18 (ver
+  [MIGRAR-DESDE-OSTICKET.md](MIGRAR-DESDE-OSTICKET.md)).
+* Compatible con PHP 8.2 a 8.5.
+* La versión de MiHelpdesk y la de osTicket en la que se basa se ven en
+  *Administración › Estado del sistema › Información*.
+
+**Calidad**
+* Español revisado: un solo término, «solicitud», en todo el sistema.
+* Accesibilidad WCAG 2.1 AA, revisada con axe-core en 81 páginas.
+* Navegadores: Chromium 110+, Firefox 121+, Safari 15.4+.
+
+**Correcciones desde 1.0.0-rc2**
+* En una instalación nueva no se podía guardar *Configuración ›
+  Solicitudes* («Máximo de solicitudes abiertas» quedaba vacío; defecto de
+  osTicket).
+* El editor mostraba un recuadro oscuro dentro del marco al escribir.
+* Textos de respuesta automática más claros («Desactivar para este
+  correo»), «Último en responder» y otros.
+
+**Seguridad** (desde 1.0.0-rc2)
+* FPDI 2.6.10 (GHSA-2mgw-7q6p-8grg) y polyfill-intl-idn 1.43.0
+  (GHSA-2xf4-cg6j-vhgq).
+
 MiHelpdesk 1.0.0-rc2 (versión de prueba)
 ----------------------------------------
 Segunda versión de prueba. Reemplaza a 1.0.0-rc1, con todo lo de esa
