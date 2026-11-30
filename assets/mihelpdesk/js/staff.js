@@ -211,7 +211,11 @@
   // solo muestra el aviso general. Se marcan las pestañas con errores y se
   // abre la primera, con el foco en el campo.
   function tabErrors() {
+    // Solo después de un intento de guardar que falló (aviso general de
+    // error). Sin él no se marca nada: osTicket usa la misma clase .error
+    // para los asteriscos de campo obligatorio.
     var general = document.querySelector('#msg_error');
+    if (!general) return;
     document.querySelectorAll('#content ul.tabs:not(.mh-tabs-checked)').forEach(function (ul) {
       ul.classList.add('mh-tabs-checked');
       var scope = document.getElementById(ul.id + '_container') || ul.parentElement;
@@ -222,7 +226,10 @@
         if (!pane) return;
         var err = Array.prototype.find.call(
           pane.querySelectorAll('.error, font.error'),
-          function (e) { return e.id !== 'msg_error' && e.textContent.replace(/\u00a0/g, ' ').trim(); });
+          function (e) {
+            var t = e.textContent.replace(/\u00a0/g, ' ').trim();
+            return e.id !== 'msg_error' && t && t !== '*';
+          });
         if (!err) return;
         var li = a.parentElement;
         li.classList.add('mh-tab-error');
@@ -232,7 +239,7 @@
         if (!first) first = { a: a, li: li, err: err };
       });
       // Abrir la primera pestaña con error si la que está a la vista no tiene
-      if (general && first && !ul.querySelector('li.active.mh-tab-error')) {
+      if (first && !ul.querySelector('li.active.mh-tab-error')) {
         if (window.jQuery) jQuery(first.a).trigger('click');
         var row = first.err.closest('tr, td, div');
         var field = row && row.querySelector('input:not([type=hidden]), select, textarea');

@@ -30,6 +30,14 @@ Base
 Historial de cambios
 --------------------
 
+### 2026-11-30 — Pestañas marcadas sin error (varreaga)
+
+* `assets/mihelpdesk/js/staff.js`: las pestañas solo se marcan con error
+  después de un intento de guardar que falló, y no cuentan los asteriscos
+  de campo obligatorio (osTicket les pone la misma clase `.error`). En la
+  vista de una solicitud salía un punto rojo en «Hilo de la solicitud» y
+  «Publicar nota interna» sin haber ningún error.
+
 ### 2026-11-30 — Editor sin recuadro doble al escribir (varreaga)
 
 * `assets/mihelpdesk/css/widgets.css`: el área de escritura del editor ya
