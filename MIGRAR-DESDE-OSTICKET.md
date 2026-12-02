@@ -18,7 +18,7 @@ español, con solicitudes, adjuntos, agentes y logo propio.
 
 | Desde | Qué pasa |
 |---|---|
-| osTicket 1.18.x | Entra directo, sin actualizar la base de datos. |
+| osTicket 1.18.x (incluida 1.18.5) | Entra directo, sin actualizar la base de datos. |
 | osTicket 1.17.x | El panel abre el actualizador, que aplica los cambios a la base de datos en menos de un minuto. |
 | osTicket 1.16 o anterior | El actualizador de osTicket lo soporta, pero no está probado con MiHelpdesk. Hágalo primero en una copia. |
 

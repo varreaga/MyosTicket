@@ -691,8 +691,8 @@ return array(
     // Pestaña con errores (staff.js · tabErrors)
     'has errors' => 'tiene errores',
     // Instalador: dirección del sistema (osTicket 1.18.5)
-    'The address your customers and agents will use to open the helpdesk. Check that it is correct.' => 'La dirección con la que tus clientes y agentes abrirán el sistema. Revisa que sea correcta.',
-    'Enter a valid HTTP or HTTPS helpdesk URL' => 'Escribe una dirección válida que empiece con http:// o https://',
+    'The address your customers and agents will use to open the helpdesk. Check that it is correct.' => 'La dirección con la que sus clientes y agentes abrirán el sistema. Revise que sea correcta.',
+    'Enter a valid HTTP or HTTPS helpdesk URL' => 'Escriba una dirección válida que empiece con http:// o https://',
     // osTicket 1.18.5: cambio de correo del cliente, borradores, búsqueda y otros
     'An email change was requested for your help desk account. Your current address remains active until the new address is confirmed.' => 'Se solicitó cambiar el correo de su cuenta del centro de soporte. Su dirección actual sigue activa hasta que confirme la nueva.',
     'Change Email Address' => 'Cambiar correo electrónico',
