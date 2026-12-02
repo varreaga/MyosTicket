@@ -32,14 +32,14 @@ $masking = $cfg->hideStaffName();
     <td><?php echo MhPrint::logo(); ?></td>
     <td style="text-align:right">
         <div style="font-weight:bold;color:#111827"><?php echo Format::htmlchars((string) $ost->company); ?></div>
-        <div class="muted small"><?php echo sprintf(__('Request #%s'), $ticket->getNumber()); ?></div>
+        <div class="muted small"><?php echo sprintf(__('Request #%s'), Format::htmlchars($ticket->getNumber())); ?></div>
     </td>
 </tr></table>
 </htmlpageheader>
 
 <htmlpagefooter name="mh" style="display:none">
 <table class="ftr"><tr>
-    <td><?php echo sprintf(__('Request #%1$s · Printed on %2$s'), $ticket->getNumber(), Format::daydatetime($now)); ?></td>
+    <td><?php echo sprintf(__('Request #%1$s · Printed on %2$s'), Format::htmlchars($ticket->getNumber()), Format::daydatetime($now)); ?></td>
     <td style="text-align:right"><?php echo sprintf(__('Page %1$s of %2$s'), '{PAGENO}', '{nbpg}'); ?></td>
 </tr></table>
 </htmlpagefooter>
@@ -47,7 +47,7 @@ $masking = $cfg->hideStaffName();
 <table style="width:100%"><tr>
     <td style="vertical-align:top">
         <div class="kicker"><?php echo __('Request receipt'); ?></div>
-        <h1>#<?php echo $ticket->getNumber(); ?></h1>
+        <h1>#<?php echo Format::htmlchars($ticket->getNumber()); ?></h1>
         <div class="subject"><?php echo Format::htmlchars($ticket->getSubject()); ?></div>
         <?php echo MhPrint::pills(MhPrint::statePill($ticket->getState(), (string) $status)); ?>
     </td>
@@ -92,7 +92,7 @@ $masking = $cfg->hideStaffName();
     <td class="card">
         <div class="card-title"><?php echo __('How to follow up'); ?></div>
         <div class="small"><?php echo sprintf(__('Keep this receipt. To check the status or reply, go to %1$s and use your email and the number %2$s, or scan the QR code.'),
-            '<b>'.Format::htmlchars($base).'</b>', '<b>#'.$ticket->getNumber().'</b>'); ?></div>
+            '<b>'.Format::htmlchars($base).'</b>', '<b>#'.Format::htmlchars($ticket->getNumber()).'</b>'); ?></div>
     </td>
 </tr></table>
 

@@ -26,9 +26,46 @@ Base
 ----
 * Proyecto original: osTicket v1.18.4
 * Commit de origen en este fork: `8d38b06` (17 de junio de 2026)
+* Actualizado a osTicket **v1.18.5** el 2 de diciembre de 2026 (unión de
+  la etiqueta `v1.18.5`; ver la entrada de esa fecha).
 
 Historial de cambios
 --------------------
+
+### 2026-12-02 — Actualización a osTicket v1.18.5 (varreaga)
+
+Se unió la etiqueta `v1.18.5` de osTicket: más de 60 correcciones de
+seguridad (permisos, XSS, adjuntos, borradores, PDF, instalador) y varias
+mejoras. Ver las notas de osTicket en `WHATSNEW.md`. Sin cambios en la base
+de datos.
+
+Archivos de MiHelpdesk que hubo que ajustar:
+
+* Conflictos resueltos en `include/class.misc.php` (se acepta osTicket),
+  `include/staff/login.tpl.php`, `setup/inc/class.installer.php`,
+  `setup/inc/install-done.inc.php`, `SECURITY.md` y `WHATSNEW.md`.
+  `js/redactor-osticket.js` sigue eliminado.
+* Instalador del tema (`include/mihelpdesk/setup/`): campo «Dirección de la
+  mesa de ayuda», que osTicket ahora pide en lugar de tomarla del
+  encabezado Host (se sugiere la dirección actual); pantalla final con la
+  dirección guardada; versión de MiHelpdesk en el encabezado.
+  `setup/install.php`: el bloqueo de pasos después de instalar usa las
+  pantallas del tema. `assets/mihelpdesk/css/setup.css`: campo de tipo URL.
+* Editor (`tools/editor/`, `js/mh-editor.js`): igual que el cambio de
+  osTicket en Redactor, el borrador se crea una sola vez aunque la primera
+  imagen y el guardado automático empiecen a la vez, se usa el borrador que
+  devuelve el servidor y se limpia `draft_id` al borrar el borrador. Sin
+  esto, las imágenes pegadas podían perderse al enviar.
+* PDF propios (`include/mihelpdesk/print/`): número de solicitud y tarea
+  escapado.
+* `assets/mihelpdesk/css/client.css`: la página nueva de cambio de correo
+  del cliente (`email-change.php`) con el estilo del tema.
+* `assets/mihelpdesk/css/staff.css`: enlaces dentro de los mensajes con el
+  color del tema (el azul fijo de `thread.css` no alcanzaba el contraste
+  mínimo, sobre todo en notas internas).
+* `include/mihelpdesk/i18n/es.php`: 48 textos nuevos de osTicket 1.18.5.
+* `bootstrap.php`: `APP_UPSTREAM_VERSION` = v1.18.5.
+* `MIGRAR-DESDE-OSTICKET.md`: osTicket 1.18.5.
 
 ### 2026-11-30 — Pestañas marcadas sin error (varreaga)
 

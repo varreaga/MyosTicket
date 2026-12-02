@@ -1,7 +1,7 @@
 <?php
 /* MiHelpdesk — Instalador: instalación terminada. Archivo nuevo de MiHelpdesk, fork de osTicket, bajo GPLv2. Ver NOTICE.md. */
 if (!defined('SETUPINC')) die('Kwaheri!');
-$url = URL;
+$url = $_SESSION['info']['URL'] ?? '';
 ?>
 <div class="mh-done-head">
     <div class="mh-done-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>

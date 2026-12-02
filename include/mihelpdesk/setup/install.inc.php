@@ -3,6 +3,12 @@
 if (!defined('SETUPINC')) die('Kwaheri!');
 $info = ($_POST && $errors) ? Format::htmlchars($_POST) : array('prefix' => 'ost_', 'dbhost' => 'localhost',
     'lang_id' => (Internationalization::isLanguageInstalled('es_MX') ? 'es_MX' : 'en_US'));
+// osTicket 1.18.5 pide la dirección del sistema en lugar de tomarla del
+// encabezado Host. Se sugiere la dirección con la que se abrió el instalador;
+// el administrador la confirma o la corrige.
+if (!isset($info['helpdesk_url']) || $info['helpdesk_url'] === '')
+    $info['helpdesk_url'] = Format::htmlchars((Bootstrap::https() ? 'https' : 'http').'://'
+        .$_SERVER['HTTP_HOST'].rtrim(dirname(dirname($_SERVER['PHP_SELF'])), '/\\').'/');
 
 /** Campo con etiqueta, ayuda y error */
 function mh_setup_field($name, $label, $info, $errors, $opts = array()) {
@@ -39,8 +45,9 @@ function mh_setup_field($name, $label, $info, $errors, $opts = array()) {
     <section class="mh-section">
         <h2><?php echo __('Your helpdesk'); ?></h2>
         <p><?php echo Format::htmlchars(__('How your customers will see it.')); ?></p>
-        <div class="mh-field"><label><?php echo __('Helpdesk address'); ?></label>
-            <div class="mh-static"><?php echo Format::htmlchars(URL); ?></div></div>
+        <?php echo mh_setup_field('helpdesk_url', __('Helpdesk address'), $info, $errors, array('type' => 'url', 'auto' => 'off',
+            'attrs' => ' placeholder="https://soporte.tuempresa.com/"',
+            'hint' => __('The address your customers and agents will use to open the helpdesk. Check that it is correct.'))); ?>
         <?php echo mh_setup_field('name', __('Helpdesk name'), $info, $errors, array(
             'hint' => __('Shown on the customer portal, in emails and in the browser title. For example, your company name.'))); ?>
         <?php echo mh_setup_field('email', __('Support email'), $info, $errors, array('type' => 'email', 'auto' => 'off',

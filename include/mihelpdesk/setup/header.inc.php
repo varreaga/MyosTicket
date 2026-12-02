@@ -50,7 +50,7 @@ $mh_css = function ($name) use ($mh_theme) {
             <div>
                 <div class="mh-setup-name"><?php echo Format::htmlchars(APP_NAME); ?></div>
                 <div class="mh-setup-sub"><?php echo Format::htmlchars(sprintf(__('Installer · version %s'),
-                    $installer->getVersionVerbose())); ?></div>
+                    defined('APP_VERSION') ? APP_VERSION : $installer->getVersionVerbose())); ?></div>
             </div>
         </div>
 <?php

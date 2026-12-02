@@ -40,7 +40,7 @@ $withEvents = $this->includeevents;
     <td><?php echo MhPrint::logo(); ?></td>
     <td style="text-align:right">
         <div style="font-weight:bold;color:#111827"><?php echo Format::htmlchars((string) $ost->company); ?></div>
-        <div class="muted small"><?php echo sprintf(__('Request #%s'), $ticket->getNumber()); ?> · <?php
+        <div class="muted small"><?php echo sprintf(__('Request #%s'), Format::htmlchars($ticket->getNumber())); ?> · <?php
             echo Format::htmlchars(Format::truncate($ticket->getSubject(), 60)); ?></div>
     </td>
 </tr></table>
@@ -48,7 +48,7 @@ $withEvents = $this->includeevents;
 
 <htmlpagefooter name="mh" style="display:none">
 <table class="ftr"><tr>
-    <td><?php echo sprintf(__('Request #%1$s · Printed by %2$s on %3$s'), $ticket->getNumber(),
+    <td><?php echo sprintf(__('Request #%1$s · Printed by %2$s on %3$s'), Format::htmlchars($ticket->getNumber()),
         Format::htmlchars($printedBy), Format::daydatetime($now)); ?></td>
     <td style="text-align:right"><?php echo sprintf(__('Page %1$s of %2$s'), '{PAGENO}', '{nbpg}'); ?></td>
 </tr></table>
@@ -58,7 +58,7 @@ $withEvents = $this->includeevents;
 <table style="width:100%"><tr>
     <td style="vertical-align:top">
         <div class="kicker"><?php echo __('Support request'); ?></div>
-        <h1>#<?php echo $ticket->getNumber(); ?></h1>
+        <h1>#<?php echo Format::htmlchars($ticket->getNumber()); ?></h1>
         <div class="subject"><?php echo Format::htmlchars($ticket->getSubject()); ?></div>
         <?php echo MhPrint::pills(
             MhPrint::statePill($ticket->getState(), (string) $status),

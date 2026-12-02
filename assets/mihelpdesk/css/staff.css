@@ -1033,6 +1033,11 @@ body.mh-staff, html:has(body.mh-staff) {
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .mh-staff .thread-entry.note .thread-body { color: var(--mh-note-text); }
+/* Enlaces dentro de los mensajes: thread.css impone un azul fijo (#428bca,
+   con !important) que no
+   alcanza el contraste mínimo, sobre todo en el fondo amarillo de las notas */
+.mh-staff .thread-body a:not(.button) { color: var(--mh-link) !important; text-decoration: underline; }
+.mh-staff .thread-entry.note .thread-body a:not(.button) { color: var(--mh-note-text) !important; }
 .mh-staff .thread-body .attachments {
   margin: 12px 0 0;
   top: 0;

@@ -1,5 +1,5 @@
 <?php /* Modificado el 2026-11-16 por varreaga (proyecto MiHelpdesk, fork de osTicket): cambio de marca. Ver NOTICE.md. */ if(!defined('SETUPINC')) die('Kwaheri!');
-$url=URL;
+$url=$_SESSION['info']['URL'] ?? '';
 
 ?>
     <div id="main">
@@ -21,11 +21,11 @@ $url=URL;
             <tr>
                     <td width="50%">
                         <strong><?php echo brand(__('Your osTicket URL'));?>:</strong><Br>
-                        <a href="<?php echo $url; ?>"><?php echo $url; ?></a>
+                        <a href="<?php echo Format::htmlchars($url); ?>"><?php echo Format::htmlchars($url); ?></a>
                     </td>
                     <td width="50%">
                         <strong><?php echo __('Your Staff Control Panel');?>:</strong><Br>
-                        <a href="../scp/admin.php"><?php echo $url; ?>scp</a>
+                        <a href="../scp/admin.php"><?php echo Format::htmlchars($url); ?>scp</a>
                     </td>
                 </tr>
                 <tr>

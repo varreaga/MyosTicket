@@ -48,14 +48,48 @@ class DraftSupport {
     this.original = opts.draftOriginal || '';
     if (this.draftId) this._setup(this.draftId);
     ed.on('change', () => this.schedule());
-    ed.on('imageUploaded', (info) => { if (info.draft_id && !this.draftId) this._created(info.draft_id); });
+    ed.on('imageUploaded', (info) => {
+      if (!info.draft_id) return;
+      if (!this.draftId) this._created(info.draft_id);
+      // osTicket 1.18.5: si el servidor guardó la imagen en otro borrador,
+      // ese es el que vale (las imágenes se validan contra su borrador)
+      else if (String(info.draft_id) !== this.draftId) this._setup(info.draft_id);
+    });
+  }
+
+  // Crea el borrador una sola vez aunque la primera imagen y el guardado
+  // automático empiecen a la vez (osTicket 1.18.5, «ensureDraft»).
+  ensureDraft() {
+    if (this.draftId) return Promise.resolve(this.draftId);
+    if (!this.creating) {
+      const data = new URLSearchParams();
+      data.append('name', 'body');
+      data.append('body', this.ed.getHTML() || '');
+      data.append('__CSRFToken__', csrf());
+      this.creating = fetch(this.autoCreateUrl, {
+        method: 'POST', body: data, credentials: 'same-origin',
+        headers: { 'X-CSRFToken': csrf(), 'X-Requested-With': 'XMLHttpRequest' },
+      })
+        .then((r) => r.json())
+        .then((json) => {
+          if (!json || !json.draft_id) throw json;
+          if (!this.draftId) this._created(json.draft_id);
+          return this.draftId;
+        })
+        .finally(() => { this.creating = null; });
+    }
+    return this.creating;
   }
 
   get enabled() { return !!this.ns; }
 
+  // Devuelve la dirección (o una promesa) para subir imágenes pegadas.
   imageUploadUrl() {
     if (this.draftId) return 'ajax.php/draft/' + this.draftId + '/attach';
-    if (this.el.classList.contains('draft')) return this.autoCreateUrl + '/attach';
+    if (this.el.classList.contains('draft'))
+      return this.ensureDraft()
+        .then((id) => 'ajax.php/draft/' + id + '/attach')
+        .catch(() => this.autoCreateUrl + '/attach');
     return null;
   }
 
@@ -103,6 +137,9 @@ class DraftSupport {
     clearTimeout(this.timer);
     const html = this.ed.getHTML();
     if (!html) return Promise.resolve();
+    // Si se está creando el borrador (por una imagen), esperar y usar su id
+    if (!this.draftId && this.creating)
+      return this.creating.then(() => this.send(), () => this.send());
     const url = this.draftId ? 'ajax.php/draft/' + this.draftId : this.autoCreateUrl;
     this.ed.setStatus('draft', t('saving...'));
     return this._post(url, html)
@@ -138,6 +175,8 @@ class DraftSupport {
     }).then(() => {
       this.draftId = null;
       this.el.setAttribute('data-draft-id', '');
+      const hidden = this.el.form && this.el.form.querySelector('input[name=draft_id]');
+      if (hidden) hidden.value = '';
       this.ed.setStatus('draft', null);
       this.ed.setHTML(this.original || '');
       if (this.deleteBtn) this.deleteBtn.hidden = true;

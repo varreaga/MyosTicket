@@ -2816,7 +2816,7 @@ class MySqlCompiler extends SqlCompiler {
             $sql = implode(' OR ', $sql);
             return $parens ? ('('.$sql.')') : $sql;
         }
-        return sprintf('FIND_IN_SET(%s, %s)', $b, $a);
+        return sprintf('FIND_IN_SET(%s, %s)', $this->input($b), $a);
     }
 
     function __regex($a, $b) {
@@ -2829,8 +2829,8 @@ class MySqlCompiler extends SqlCompiler {
     function __range($a, $b) {
       return sprintf('%s BETWEEN %s AND %s',
         $a,
-        isset($b[2]) ? $b[0] : $this->input($b[0]),
-        isset($b[2]) ? $b[1] : $this->input($b[1]));
+        $this->input($b[0]),
+        $this->input($b[1]));
     }
 
     function compileJoin($tip, $model, $alias, $info, $extra=false) {
