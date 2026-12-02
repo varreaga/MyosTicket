@@ -382,7 +382,7 @@ define('APP_UPSTREAM_URL', 'https://osticket.com');
 #tools/release/empaquetar.sh pone aqui la version de la etiqueta (v1.0.0 ->
 #1.0.0) y fija THIS_VERSION = APP_UPSTREAM_VERSION. Ver tools/release/LEEME.md.
 define('APP_VERSION', '1.0.0-dev');
-define('APP_UPSTREAM_VERSION', 'v1.18.4');
+define('APP_UPSTREAM_VERSION', 'v1.18.5');
 
 /**
  * Sustituye la marca original por APP_NAME en un texto ya traducido.

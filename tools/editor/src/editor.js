@@ -330,8 +330,19 @@ export class MHEditor {
   }
 
   uploadImage(file) {
-    const url = typeof this.opts.imageUpload === 'function' ? this.opts.imageUpload() : this.opts.imageUpload;
-    if (!url) return;
+    // imageUpload puede ser una dirección, una función, o una función que
+    // devuelve una promesa (cuando primero hay que crear el borrador)
+    const target = typeof this.opts.imageUpload === 'function' ? this.opts.imageUpload() : this.opts.imageUpload;
+    if (!target) return;
+    if (typeof target.then === 'function') {
+      this.setStatus('upload', t('Uploading...'));
+      target.then((url) => (url ? this._sendImage(file, url) : this.setStatus('upload', null)));
+      return;
+    }
+    this._sendImage(file, target);
+  }
+
+  _sendImage(file, url) {
     const data = new FormData();
     data.append('file[]', file); // osTicket espera una lista de archivos
     Object.entries(this.opts.uploadData ? this.opts.uploadData() : {}).forEach(([k, v]) => data.append(k, v));

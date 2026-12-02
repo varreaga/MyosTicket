@@ -30,6 +30,21 @@ $wizard['tagline']=sprintf(brand(__('Installing osTicket %s')),$installer->getVe
 $wizard['logo']='logo.png';
 $wizard['menu']=array(__('Installation Guide')=>'https://docs.osticket.com/en/latest/Getting%20Started/Installation.html');
 
+// Do not process installer POST steps after the helpdesk has been installed.
+if ($_POST && $installer->config_exists()
+        && ($installedConfig = file_get_contents($installer->getConfigFile()))
+        && preg_match("/define\('OSTINSTALLED',TRUE\)\;/i", $installedConfig)) {
+    $inc = 'file-unclean.inc.php';
+    // MiHelpdesk: pantallas del tema si está activo (ver al final)
+    $tpl_dir = (function_exists('app_theme') && app_theme()
+            && is_file(INCLUDE_DIR.'mihelpdesk/setup/'.$inc))
+        ? INCLUDE_DIR.'mihelpdesk/setup/' : INC_DIR;
+    require($tpl_dir.'header.inc.php');
+    require($tpl_dir.$inc);
+    require($tpl_dir.'footer.inc.php');
+    exit;
+}
+
 if($_POST && $_POST['s']) {
     $errors = array();
     $_SESSION['ost_installer']['s']=$_POST['s'];
@@ -52,7 +67,7 @@ if($_POST && $_POST['s']) {
             if($installer->install($_POST)) {
                 $_SESSION['info']=array('name'  =>ucfirst($_POST['fname'].' '.$_POST['lname']),
                                         'email' =>$_POST['admin_email'],
-                                        'URL'=>URL);
+                                        'URL'=>$installer->getHelpdeskUrl());
                 //TODO: Go to subscribe step.
                 $_SESSION['ost_installer']['s']='done';
             } elseif(!($errors=$installer->getErrors()) || !$errors['err']) {

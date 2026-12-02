@@ -36,7 +36,7 @@ $mh_default_msg = in_array(mb_strtolower(trim($msg)),
     array_map(function ($t) { return mb_strtolower(trim($t)); }, $mh_defaults));
 ?>
     <h3 id="login-message"<?php if (app_theme() && $mh_default_msg) echo ' class="mh-default"'; ?>><?php echo Format::htmlchars($msg); ?></h3>
-    <div class="banner"><small><?php echo ($content) ? Format::display($content->getLocalBody()) : ''; ?></small></div>
+    <div class="banner"><small><?php echo ($content) ? Format::display($content->getLocalBody(), true, true, $content->getInlineImageOptions()) : ''; ?></small></div>
     <div id="loading" style="display:none;" class="dialog">
         <h1><i class="icon-spinner icon-spin icon-large"></i>
         <?php echo __('Verifying');?></h1>

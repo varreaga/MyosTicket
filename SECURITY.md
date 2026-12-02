@@ -27,7 +27,8 @@ Vulnerabilidades de osTicket
 ----------------------------
 Si el problema también existe en osTicket original, repórtalo además al
 proyecto osTicket, como indica su propia política de seguridad
-(https://github.com/osTicket/osTicket/security). Las correcciones de
+(https://github.com/osTicket/osTicket/security/advisories/new)
+o por correo a security@osticket.com. Las correcciones de
 seguridad que publique osTicket se incorporan a MiHelpdesk.
 
 Versiones con soporte

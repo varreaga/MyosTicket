@@ -31,7 +31,7 @@ $count = $entries ? $entries->count() : 0;
     <td><?php echo MhPrint::logo(); ?></td>
     <td style="text-align:right">
         <div style="font-weight:bold;color:#111827"><?php echo Format::htmlchars((string) $ost->company); ?></div>
-        <div class="muted small"><?php echo sprintf(__('Task #%s'), $task->getNumber()); ?> · <?php
+        <div class="muted small"><?php echo sprintf(__('Task #%s'), Format::htmlchars($task->getNumber())); ?> · <?php
             echo Format::htmlchars(Format::truncate($task->getTitle(), 60)); ?></div>
     </td>
 </tr></table>
@@ -39,7 +39,7 @@ $count = $entries ? $entries->count() : 0;
 
 <htmlpagefooter name="mh" style="display:none">
 <table class="ftr"><tr>
-    <td><?php echo sprintf(__('Task #%1$s · Printed by %2$s on %3$s'), $task->getNumber(),
+    <td><?php echo sprintf(__('Task #%1$s · Printed by %2$s on %3$s'), Format::htmlchars($task->getNumber()),
         Format::htmlchars($printedBy), Format::daydatetime($now)); ?></td>
     <td style="text-align:right"><?php echo sprintf(__('Page %1$s of %2$s'), '{PAGENO}', '{nbpg}'); ?></td>
 </tr></table>
@@ -48,7 +48,7 @@ $count = $entries ? $entries->count() : 0;
 <table style="width:100%"><tr>
     <td style="vertical-align:top">
         <div class="kicker"><?php echo __('Internal task'); ?></div>
-        <h1>#<?php echo $task->getNumber(); ?></h1>
+        <h1>#<?php echo Format::htmlchars($task->getNumber()); ?></h1>
         <div class="subject"><?php echo Format::htmlchars($task->getTitle()); ?></div>
         <?php echo MhPrint::pills(
             MhPrint::statePill($task->isOpen() ? 'open' : 'closed', $task->isOpen() ? __('In progress') : __('Finished')),
@@ -79,7 +79,7 @@ $count = $entries ? $entries->count() : 0;
     </td>
     <td>
         <div class="kpi-label"><?php echo __('Related request'); ?></div>
-        <div class="kpi-value" style="font-size:10pt"><?php echo $ticket ? '#'.$ticket->getNumber() : '—'; ?></div>
+        <div class="kpi-value" style="font-size:10pt"><?php echo $ticket ? '#'.Format::htmlchars($ticket->getNumber()) : '—'; ?></div>
         <div class="kpi-note"><?php echo $ticket ? Format::htmlchars(Format::truncate($ticket->getSubject(), 40)) : __('Not linked'); ?></div>
     </td>
 </tr></table>
