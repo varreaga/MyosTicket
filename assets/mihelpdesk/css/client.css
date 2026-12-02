@@ -1593,6 +1593,25 @@
   font-size: var(--mh-text-lg);
 }
 
+/* ==== Cambiar correo electrónico (email-change.php, osTicket 1.18.5) ====
+   La página de osTicket pone cada campo en un <p> con el texto y el campo
+   en la misma línea; aquí queda como tarjeta con el texto arriba. */
+.mh-client form[action="email-change.php"] {
+  max-width: 460px; margin-top: 16px; padding: 20px 24px;
+  background: var(--mh-surface); border: 1px solid var(--mh-border);
+  border-radius: var(--mh-radius-lg); box-shadow: var(--mh-shadow-sm);
+}
+.mh-client form[action="email-change.php"] p {
+  display: flex; flex-direction: column; gap: 6px; margin: 0 0 14px;
+  font-weight: 500;
+}
+.mh-client form[action="email-change.php"] p:empty { display: none; }
+.mh-client form[action="email-change.php"] input[type=email],
+.mh-client form[action="email-change.php"] input[type=password] { width: 100%; box-sizing: border-box; }
+/* Mensajes de error: osTicket los imprime como texto suelto tras el campo */
+.mh-client form[action="email-change.php"] p { color: var(--mh-text); }
+.mh-client a[href="email-change.php"] { font-weight: 600; }
+
 /* ==== Tableta (641 a 1000 px): «Mis solicitudes» cabe sin desbordar ==== */
 @media (min-width: 641px) and (max-width: 1000px) {
   .mh-client #ticketTable th, .mh-client #ticketTable td {
